@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhumi — Evolução Estratégica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tc: #B85C38; --tc-l: #D4784E; --tc-p: #F0D5C8; --tc-d: #8C3E20;
+  --oc: #C8912A; --oc-p: #FDF3E0;
+  --ms: #5C6B3A; --ms-l: #EDF0E4;
+  --bg: #F2EDE4; --bg-d: #E4DACC;
+  --br: #3D2B1F; --br-m: #5A3D2B;
+  --cr: #FAF7F2;
+  --gz: #8C847A;
+  --tx: #2C1F17; --tx-s: #6B5C52;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);line-height:1.7;font-size:14px}
+
+/* ── COVER ── */
+.cover{background:var(--br);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:72px 64px 56px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:var(--tc);opacity:.06}
+.cover::after{content:'';position:absolute;bottom:-40px;left:60px;width:280px;height:280px;border-radius:50%;background:var(--ms);opacity:.05}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.cv-brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--bg);letter-spacing:1.5px}
+.cv-brand span{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tc-l);margin-top:4px}
+.cv-doc{font-family:'DM Mono',monospace;font-size:9px;color:rgba(242,237,228,.25);text-align:right;line-height:2;letter-spacing:1px;text-transform:uppercase}
+.cv-center{flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 0 32px;position:relative}
+.cv-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--tc-l);margin-bottom:20px}
+.cv-title{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:300;line-height:1;color:var(--bg)}
+.cv-title em{font-style:italic;color:var(--tc-l);display:block}
+.cv-div{width:40px;height:1px;background:var(--tc);margin:24px 0;opacity:.5}
+.cv-sub{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;color:rgba(242,237,228,.38);max-width:500px;line-height:1.75}
+.cv-six{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin-top:44px}
+.cs-item{padding:14px 16px;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.05)}
+.cs-n{font-family:'DM Mono',monospace;font-size:8px;color:rgba(242,237,228,.22);letter-spacing:2px;margin-bottom:5px}
+.cs-nome{font-size:11px;color:rgba(242,237,228,.45);font-weight:300;line-height:1.4}
+.cv-bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.06);padding-top:22px}
+.cv-meta{display:flex;gap:36px}
+.cv-mi{font-family:'DM Mono',monospace;font-size:10px;color:rgba(242,237,228,.25)}
+.cv-mi strong{display:block;color:rgba(242,237,228,.5);font-weight:400;margin-bottom:2px;font-size:11px}
+
+/* ── LAYOUT BASE ── */
+.sec{padding:64px;border-bottom:1px solid var(--bg-d)}
+.sec.dark{background:var(--br);border-bottom-color:rgba(255,255,255,.06)}
+.sec.bege{background:var(--bg)}
+.sec.creme{background:var(--cr)}
+.sec.musgo-sec{background:#2C3520;border-bottom-color:rgba(255,255,255,.05)}
+
+/* ── ENTREGA HEADER ── */
+.eh{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--bg-d)}
+.eh.dk{border-bottom-color:rgba(255,255,255,.07)}
+.eh-n{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1;opacity:.18}
+.eh-n.tc{color:var(--tc)}
+.eh-n.ms{color:var(--ms)}
+.eh-n.oc{color:var(--oc)}
+.eh-n.lt{color:var(--bg)}
+.eh-info{}
+.eh-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--tc);margin-bottom:4px}
+.eh-label.ms{color:var(--ms)}
+.eh-label.oc{color:var(--oc)}
+.eh-label.lt{color:var(--tc-l)}
+.eh-titulo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--br);line-height:1.1}
+.eh-titulo.lt{color:var(--bg)}
+
+/* ── SECTION HEADER ── */
+.sh{margin-bottom:32px}
+.sh-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--tc);margin-bottom:8px}
+.sh-label.ms{color:var(--ms)}
+.sh-label.lt{color:var(--tc-l)}
+.sh-titulo{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;color:var(--br);margin-bottom:12px;line-height:1.1}
+.sh-titulo.lt{color:var(--bg)}
+.sh-intro{font-size:14px;color:var(--tx-s);max-width:600px;font-weight:300;line-height:1.85}
+.sh-intro.lt{color:rgba(242,237,228,.45)}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.g23{display:grid;grid-template-columns:2fr 3fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.gf{grid-column:1/-1}
+
+/* ── CARD ── */
+.c{background:var(--cr);padding:28px 32px}
+.c.bg{background:var(--bg)}
+.c.dk{background:var(--br)}
+.c.ms{background:var(--ms)}
+.c.tc-bg{background:var(--tc)}
+.c.sm{padding:20px 24px}
+
+.c-lbl{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--tc);margin-bottom:10px;display:block}
+.c-lbl.ms{color:var(--ms)}
+.c-lbl.oc{color:var(--oc)}
+.c-lbl.lt{color:var(--tc-l)}
+.c-lbl.gz{color:var(--gz)}
+
+.c-h{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--br);margin-bottom:10px;line-height:1.2}
+.c.dk .c-h,.c.ms .c-h,.c.tc-bg .c-h{color:var(--bg)}
+
+.c-t{font-size:13px;color:var(--tx-s);line-height:1.8;font-weight:300}
+.c.dk .c-t,.c.ms .c-t{color:rgba(242,237,228,.58)}
+
+.c-q{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:300;color:var(--tx-s);line-height:1.65}
+.c.dk .c-q,.c.ms .c-q{color:rgba(242,237,228,.75)}
+.c.tc-bg .c-q{color:rgba(242,237,228,.9)}
+
+/* ── STACK (linhas empilhadas) ── */
+.stk{display:flex;flex-direction:column;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.stk-row{background:var(--cr);display:grid;grid-template-columns:180px 1fr}
+.stk-row.w220{grid-template-columns:220px 1fr}
+.stk-row.w140{grid-template-columns:140px 1fr}
+.stk-l{background:var(--bg);padding:18px 22px;border-right:1px solid var(--bg-d);display:flex;align-items:center}
+.stk-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gz);font-weight:500}
+.stk-r{padding:16px 26px}
+.stk-t{font-size:13px;color:var(--tx-s);line-height:1.75;font-weight:300}
+.stk-t strong{color:var(--tx);font-weight:500}
+.stk-t em{color:var(--tx)}
+
+/* ── CAMPANHA CARD ── */
+.camp{background:var(--br);padding:32px 36px;margin-bottom:1px;border-left:3px solid var(--tc);position:relative}
+.camp.ms-b{border-color:var(--ms)}
+.camp.oc-b{border-color:var(--oc)}
+.camp-tipo{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.3);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.camp-tipo::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05)}
+.camp-titulo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--bg);margin-bottom:14px;line-height:1.2}
+.camp-corpo{font-size:13px;color:rgba(242,237,228,.58);line-height:1.85;font-weight:300;max-width:680px}
+.camp-corpo strong{color:rgba(242,237,228,.85);font-weight:500}
+.camp-linha{margin-top:18px;padding:14px 18px;background:rgba(255,255,255,.04);border-left:1px solid rgba(255,255,255,.07)}
+.camp-linha-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.22);margin-bottom:6px}
+.camp-linha-txt{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(242,237,228,.65);line-height:1.5}
+
+/* ── LOOP / MOTOR ── */
+.loop{display:flex;flex-direction:column;gap:1px;border-radius:2px;overflow:hidden;margin-bottom:28px}
+.loop-step{display:grid;grid-template-columns:56px 1fr;background:var(--bg-d)}
+.ls-num{background:var(--br);display:flex;align-items:center;justify-content:center}
+.ls-n{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--tc);opacity:.5}
+.ls-body{background:var(--cr);padding:20px 26px}
+.ls-h{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--tc);margin-bottom:6px}
+.ls-t{font-size:13px;color:var(--tx-s);font-weight:300;line-height:1.7}
+.ls-t strong{color:var(--tx);font-weight:500}
+
+/* ── UNBOXING TIMELINE ── */
+.unb{display:flex;flex-direction:column;gap:0;margin-bottom:28px}
+.unb-step{display:grid;grid-template-columns:48px 1fr;gap:0}
+.unb-left{display:flex;flex-direction:column;align-items:center}
+.unb-dot{width:12px;height:12px;border-radius:50%;background:var(--tc);flex-shrink:0;margin-top:4px;z-index:1}
+.unb-dot.ms{background:var(--ms)}
+.unb-line{flex:1;width:1px;background:var(--bg-d);margin:0 auto}
+.unb-right{padding:0 0 32px 16px}
+.unb-momento{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gz);margin-bottom:5px}
+.unb-h{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--br);margin-bottom:7px;line-height:1.2}
+.unb-t{font-size:12px;color:var(--tx-s);font-weight:300;line-height:1.75}
+.unb-t strong{color:var(--tx);font-weight:500}
+.unb-insight{margin-top:8px;padding:10px 14px;background:var(--bg);border-left:2px solid var(--tc);font-size:11px;color:var(--tx-s);font-style:italic;font-weight:300}
+
+/* ── FRASES GRID ── */
+.frases{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.fr-item{background:var(--cr);padding:20px 24px}
+.fr-item.dk{background:var(--br)}
+.fr-item.bg{background:var(--bg)}
+.fr-tipo{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gz);margin-bottom:6px}
+.fr-item.dk .fr-tipo{color:rgba(242,237,228,.28)}
+.fr-txt{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;font-weight:300;color:var(--br);line-height:1.5}
+.fr-item.dk .fr-txt{color:rgba(242,237,228,.78)}
+.fr-item.bg .fr-txt{color:var(--br)}
+
+/* ── NAMING ── */
+.naming-bloco{background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.nb-header{background:var(--br);padding:20px 28px;display:flex;align-items:center;gap:16px}
+.nb-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--tc);opacity:.4;line-height:1}
+.nb-info{}
+.nb-abord{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.3);margin-bottom:3px}
+.nb-nome{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--bg);line-height:1}
+.nb-body{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg-d)}
+.nb-col{background:var(--cr);padding:24px 28px}
+.nb-col.bg{background:var(--bg)}
+.nb-col-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gz);margin-bottom:12px}
+.nb-lista{list-style:none;display:flex;flex-direction:column;gap:8px}
+.nb-lista li{font-size:13px;color:var(--tx-s);font-weight:300;padding-left:16px;position:relative;line-height:1.6}
+.nb-lista li::before{content:'—';position:absolute;left:0;color:var(--tc);font-size:9px;top:4px}
+.nb-lista li strong{color:var(--tx);font-weight:500}
+.nb-lista li em{color:var(--tx-s);font-style:italic}
+
+/* ── ALERTA / CRÍTICA ── */
+.alerta{padding:22px 28px;margin-bottom:22px;border-left:3px solid;border-radius:0 2px 2px 0}
+.alerta.falha{background:#FDF4F4;border-color:#C0392B}
+.alerta.ok{background:var(--ms-l);border-color:var(--ms)}
+.alerta.aviso{background:var(--oc-p);border-color:var(--oc)}
+.alerta.neutra{background:var(--bg);border-color:var(--tc)}
+.alerta-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:7px}
+.alerta.falha .alerta-lbl{color:#C0392B}
+.alerta.ok .alerta-lbl{color:var(--ms)}
+.alerta.aviso .alerta-lbl{color:#8B5C0A}
+.alerta.neutra .alerta-lbl{color:var(--tc)}
+.alerta-t{font-size:13px;line-height:1.8;font-weight:300}
+.alerta.falha .alerta-t{color:#7B241C}
+.alerta.ok .alerta-t{color:#2C4A1E}
+.alerta.aviso .alerta-t{color:#5C3A0A}
+.alerta.neutra .alerta-t{color:var(--tx-s)}
+.alerta-t strong{font-weight:500}
+
+/* ── REGRAS DE VOZ ── */
+.regra-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.rg-sim{background:var(--ms-l);padding:28px 32px;border-top:2px solid var(--ms)}
+.rg-nao{background:#FDF4F4;padding:28px 32px;border-top:2px solid #C0392B}
+.rg-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.rg-sim .rg-lbl{color:var(--ms)}
+.rg-nao .rg-lbl{color:#C0392B}
+.rg-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.rg-list li{font-size:13px;line-height:1.6;font-weight:300;padding-left:18px;position:relative}
+.rg-sim .rg-list li{color:#2C4A1E}
+.rg-sim .rg-list li::before{content:'+';position:absolute;left:0;color:var(--ms);font-weight:500}
+.rg-nao .rg-list li{color:#7B241C}
+.rg-nao .rg-list li::before{content:'×';position:absolute;left:0;color:#C0392B;font-weight:500}
+
+/* ── TOM DE VOZ TABLE ── */
+.tom{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.tom-item{background:var(--cr);padding:20px 20px;text-align:center}
+.tom-item.dk{background:var(--br)}
+.tom-palavra{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--br);margin-bottom:4px}
+.tom-item.dk .tom-palavra{color:var(--bg)}
+.tom-opp{font-size:11px;color:var(--gz);font-family:'DM Mono',monospace;letter-spacing:1px}
+.tom-seta{color:var(--tc);margin:0 4px}
+
+/* ── DROPS ── */
+.drop-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:28px}
+.drop-card{background:var(--cr);padding:24px 22px}
+.drop-card.dk{background:var(--br)}
+.drop-n{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gz);margin-bottom:6px}
+.drop-card.dk .drop-n{color:rgba(242,237,228,.28)}
+.drop-h{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--br);margin-bottom:8px;line-height:1.2}
+.drop-card.dk .drop-h{color:var(--bg)}
+.drop-t{font-size:12px;color:var(--tx-s);font-weight:300;line-height:1.7}
+.drop-card.dk .drop-t{color:rgba(242,237,228,.5)}
+.drop-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;font-weight:500;margin-top:10px}
+.drop-tag.freq{background:var(--tc-p);color:var(--tc-d)}
+.drop-tag.custo{background:var(--ms-l);color:var(--ms)}
+
+/* ── SINTESE FINAL ── */
+.sf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:0}
+.sf-card{background:var(--cr);padding:28px 24px}
+.sf-num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;opacity:.15;color:var(--tc);line-height:1;margin-bottom:8px}
+.sf-h{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--br);margin-bottom:10px}
+.sf-t{font-size:12px;color:var(--tx-s);font-weight:300;line-height:1.75}
+
+/* ── FOOTER ── */
+.footer{background:var(--br);color:rgba(242,237,228,.38);padding:28px 64px;display:flex;align-items:center;justify-content:space-between}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:rgba(242,237,228,.55)}
+.ft-meta{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-align:right;line-height:2}
+
+/* ── ANUNCIO CARD ── */
+.anuncio{background:var(--bg-d);border-radius:2px;overflow:hidden;margin-bottom:12px;display:grid;grid-template-columns:80px 1fr}
+.an-tipo{background:var(--br);display:flex;align-items:center;justify-content:center;padding:16px 12px}
+.an-tipo-txt{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.35);writing-mode:vertical-rl;transform:rotate(180deg)}
+.an-body{background:var(--cr);padding:16px 22px}
+.an-h{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--br);margin-bottom:4px;line-height:1.25}
+.an-sub{font-size:11px;color:var(--gz);font-weight:300;font-family:'DM Mono',monospace;letter-spacing:.5px}
+
+/* ── ROTEIRO ── */
+.rot{background:var(--br);padding:28px 36px;margin-bottom:1px;border-radius:2px}
+.rot-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.rot-badge{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--tc-l);padding:2px 10px;border:1px solid rgba(184,92,56,.3);border-radius:20px}
+.rot-dur{font-family:'DM Mono',monospace;font-size:8px;color:rgba(242,237,228,.28);letter-spacing:1px}
+.rot-t{font-size:13px;color:rgba(242,237,228,.58);line-height:1.9;font-weight:300}
+.rot-t strong{color:rgba(242,237,228,.88);font-weight:500}
+.rot-t em{color:rgba(242,237,228,.75);font-style:italic}
+.rot-cta{margin-top:14px;padding:12px 16px;background:rgba(255,255,255,.04);border-left:1px solid rgba(184,92,56,.3)}
+.rot-cta-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.22);margin-bottom:5px}
+.rot-cta-txt{font-size:13px;color:rgba(242,237,228,.55);font-weight:300;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="cv-top">
+    <div class="cv-brand">bhumi<span>Athleisure &amp; Wellness</span></div>
+    <div class="cv-doc">Evolução Estratégica<br>Marketing · Crescimento · Linguagem<br>Versão 3.0 — Abril 2026</div>
+  </div>
+  <div class="cv-center">
+    <div class="cv-label">Plano de Implementação Real</div>
+    <div class="cv-title">Evolução<br><em>Estratégica</em></div>
+    <div class="cv-div"></div>
+    <div class="cv-sub">Como crescer sem perder o que foi construído. Marketing sem parecer marketing. Escala sem virar genérico.</div>
+    <div class="cv-six">
+      <div class="cs-item"><div class="cs-n">01</div><div class="cs-nome">Camada de Marketing</div></div>
+      <div class="cs-item"><div class="cs-n">02</div><div class="cs-nome">Motor de Crescimento</div></div>
+      <div class="cs-item"><div class="cs-n">03</div><div class="cs-nome">Experiência de Entrega</div></div>
+      <div class="cs-item"><div class="cs-n">04</div><div class="cs-nome">Sistema de Linguagem</div></div>
+      <div class="cs-item"><div class="cs-n">05</div><div class="cs-nome">Naming</div></div>
+      <div class="cs-item"><div class="cs-n">06</div><div class="cs-nome">Ajustes Críticos</div></div>
+    </div>
+  </div>
+  <div class="cv-bottom">
+    <div class="cv-meta">
+      <div class="cv-mi"><strong>Projeto</strong>Bhumi Athleisure &amp; Wellness</div>
+      <div class="cv-mi"><strong>Cliente</strong>Kamila Quaresma</div>
+      <div class="cv-mi"><strong>Responsável</strong>Arthur Amorim · VOKA</div>
+      <div class="cv-mi"><strong>Data</strong>Abril 2026</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 01 — CAMADA DE MARKETING               -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec creme">
+  <div class="eh">
+    <div class="eh-n tc">01</div>
+    <div class="eh-info">
+      <div class="eh-label">Entrega 01</div>
+      <div class="eh-titulo">Camada de Marketing</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro">O problema central: uma marca que rejeita marketing não cresce — some. O objetivo não é fazer marketing diferente. É fazer marketing que a Bhumi não precise se envergonhar de fazer.</div>
+  </div>
+
+  <!-- PRINCÍPIO -->
+  <div class="alerta neutra" style="margin-bottom:28px">
+    <div class="alerta-lbl">Princípio-guia desta entrega</div>
+    <div class="alerta-t"><strong>A Bhumi não faz marketing que explica a marca. Ela faz marketing que demonstra a marca.</strong> A diferença: explicar diz "somos assim". Demonstrar faz a pessoa sentir o que é ser assim. Todo anúncio, campanha ou conteúdo deve ser uma experiência em miniatura — não uma descrição.</div>
+  </div>
+
+  <!-- MECANISMO: marketing sem parecer marketing -->
+  <div class="eh" style="margin-top:8px">
+    <div class="eh-n tc" style="font-size:32px">1.1</div>
+    <div class="eh-info">
+      <div class="eh-label">Mecanismo</div>
+      <div class="eh-titulo" style="font-size:22px">Como fazer marketing sem parecer marketing</div>
+    </div>
+  </div>
+
+  <div class="stk">
+    <div class="stk-row w220">
+      <div class="stk-l"><span class="stk-lbl">Princípio 1</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Nunca fale sobre a marca — fale sobre o que a cliente já sente.</strong> A Bhumi não anuncia "somos diferentes". Ela descreve situações que a cliente reconhece como suas. A marca entra pela porta do reconhecimento, não da persuasão.</div></div>
+    </div>
+    <div class="stk-row w220">
+      <div class="stk-l" style="background:var(--bg-d)"><span class="stk-lbl">Princípio 2</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Conteúdo que termina antes de ter terminado.</strong> Posts, vídeos e textos que param em vez de concluir. A ausência de conclusão cria tensão cognitiva — a cliente completa o pensamento com a própria experiência. Isso é mais memorável que qualquer CTA.</div></div>
+    </div>
+    <div class="stk-row w220">
+      <div class="stk-l"><span class="stk-lbl">Princípio 3</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Frequência baixa, presença alta.</strong> Postar menos, mas que cada post tenha peso. Uma conta que posta 3x por semana com qualidade e intenção tem mais presença do que uma que posta 3x por dia com ruído. A Bhumi é marca de densidade, não de frequência.</div></div>
+    </div>
+    <div class="stk-row w220">
+      <div class="stk-l" style="background:var(--bg-d)"><span class="stk-lbl">Princípio 4</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Anúncios pagos que parecem conteúdo orgânico.</strong> Não porque é enganoso — mas porque o anúncio deve ter a mesma qualidade, tom e intenção do conteúdo natural. Se um anúncio Bhumi precisar de "AD" para não parecer anúncio, está errado.</div></div>
+    </div>
+    <div class="stk-row w220">
+      <div class="stk-l"><span class="stk-lbl">Princípio 5</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Crescimento intencional via curadoria de quem amplifica.</strong> Não influencer com audiência grande. Influencer com audiência certa — mulheres que já vivem o que a Bhumi nomeia. 5 pessoas com 8.000 seguidores alinhados valem mais que 1 com 500.000 desalinhados.</div></div>
+    </div>
+  </div>
+
+  <!-- CAMPANHAS -->
+  <div class="eh" style="margin-top:8px">
+    <div class="eh-n tc" style="font-size:32px">1.2</div>
+    <div class="eh-info">
+      <div class="eh-label">Exemplos reais</div>
+      <div class="eh-titulo" style="font-size:22px">Campanhas, Anúncios e Roteiros</div>
+    </div>
+  </div>
+
+  <div class="camp">
+    <div class="camp-tipo">Campanha de Marca — T01 "O que fica"</div>
+    <div class="camp-titulo">Tem uma peça que você sempre escolhe.</div>
+    <div class="camp-corpo">
+      Uma série de imagens mostrando guarda-roupas reais — não estilizados — onde uma peça de cor neutra aparece em fotos diferentes, em contextos diferentes: um café da manhã, uma caminhada, uma reunião casual. Nenhuma imagem tem legenda explicativa. A única cópia é a headline.
+      <br><br>
+      <strong>Mecanismo:</strong> quem vê reconhece a peça na própria vida antes mesmo de conhecer a Bhumi. A identificação precede a marca. Quando a marca aparece no final, ela já está dentro da experiência da cliente.
+    </div>
+    <div class="camp-linha">
+      <div class="camp-linha-lbl">Headline</div>
+      <div class="camp-linha-txt">"Tem uma peça que você sempre escolhe. Antes de pensar."</div>
+    </div>
+  </div>
+
+  <div class="camp ms-b">
+    <div class="camp-tipo">Campanha de Marca — T02 "O solo que você é"</div>
+    <div class="camp-titulo">A roupa que você esquece que está vestindo.</div>
+    <div class="camp-corpo">
+      Vídeo de 15 segundos: close de uma mulher saindo para correr. Sem música intensa. Sem superposição de texto motivacional. Ela coloca o tênis, sai. No final: <strong>silêncio. Só o som do passo.</strong> Corte para fundo preto: <em>bhumi.</em> Ponto.
+      <br><br>
+      Variação em foto: corpo em movimento — mas o movimento está nas mãos que seguram o café, no olhar para fora da janela, na postura relaxada. O produto é a legging. Ela não é o assunto.
+    </div>
+    <div class="camp-linha">
+      <div class="camp-linha-lbl">Headline alternativa</div>
+      <div class="camp-linha-txt">"Para de lembrar o que você está vestindo. Isso é bom sinal."</div>
+    </div>
+  </div>
+
+  <div class="camp oc-b">
+    <div class="camp-tipo">Campanha de Performance (Meta/Google) — Anúncio pago</div>
+    <div class="camp-titulo">Comprei. Não postei. Uso toda semana.</div>
+    <div class="camp-corpo">
+      Copy de anúncio que usa a voz da cliente, não da marca. Funciona como depoimento sem aspas — uma frase no estilo de pensamento interno, não de declaração formal. Não tem emoji. Não tem exclamação. Não tem "clique aqui".
+      <br><br>
+      <strong>Estrutura do anúncio:</strong> frase curta de identificação / pausa / nome da peça + link. O CTA é o nome da peça, não um botão genérico.
+    </div>
+    <div class="camp-linha">
+      <div class="camp-linha-lbl">Variações de copy para anúncio pago</div>
+      <div class="camp-linha-txt">
+        "Não é a peça mais bonita que tenho. É a que eu mais uso."<br>
+        "Comecei a largar outras roupas. Não sei quando aconteceu."<br>
+        "Tem dias que eu nem lembro o que vesti. Depois vejo a etiqueta."
+      </div>
+    </div>
+  </div>
+
+  <!-- ROTEIROS -->
+  <div class="eh" style="margin-top:8px">
+    <div class="eh-n tc" style="font-size:32px">1.3</div>
+    <div class="eh-info">
+      <div class="eh-label">Roteiros curtos — Reels / TikTok</div>
+      <div class="eh-titulo" style="font-size:22px">Conteúdo que demonstra sem explicar</div>
+    </div>
+  </div>
+
+  <div class="rot" style="margin-bottom:1px;border-radius:2px 2px 0 0">
+    <div class="rot-header">
+      <span class="rot-badge">Roteiro A — 12 segundos</span>
+      <span class="rot-dur">sem fala · sem música · só som ambiente</span>
+    </div>
+    <div class="rot-t">
+      <strong>Cena:</strong> mão de mulher abrindo gaveta do guarda-roupa. Passa por várias peças. Para em uma. Pega. Corte.<br>
+      <strong>Cena 2:</strong> ela já saiu. A gaveta fica com o espaço vazio onde estava a peça.<br>
+      <strong>Corte para preto.</strong> Texto em branco: <em>"a peça que você sempre escolhe."</em><br>
+      <strong>bhumi.</strong>
+    </div>
+    <div class="rot-cta">
+      <div class="rot-cta-lbl">Por que funciona</div>
+      <div class="rot-cta-txt">Não mostra produto. Mostra comportamento que toda mulher reconhece. A marca entra como nome daquilo que ela já faz.</div>
+    </div>
+  </div>
+
+  <div class="rot" style="margin-bottom:1px;border-radius:0">
+    <div class="rot-header">
+      <span class="rot-badge">Roteiro B — 20 segundos</span>
+      <span class="rot-dur">voz over baixa · sem texto na tela</span>
+    </div>
+    <div class="rot-t">
+      <strong>Imagem:</strong> mulher deitada de manhã. Levanta. Pega a legging. Veste. Olha brevemente para a etiqueta. Sai do quarto.<br>
+      <strong>Voz over (tom neutro, não motivacional):</strong> <em>"Tem dias que você só precisa vestir. Sem decidir. Sem procurar. Sem pensar."</em><br>
+      <strong>Pausa. Silêncio.</strong><br>
+      <strong>Último frame:</strong> a peça dobrada em cima da cama. <em>bhumi.</em>
+    </div>
+    <div class="rot-cta">
+      <div class="rot-cta-lbl">Por que funciona</div>
+      <div class="rot-cta-txt">A voz descreve o estado emocional antes de mostrar o produto. O produto aparece como consequência natural de um estado que a cliente já conhece.</div>
+    </div>
+  </div>
+
+  <div class="rot" style="border-radius:0 0 2px 2px">
+    <div class="rot-header">
+      <span class="rot-badge">Roteiro C — 30 segundos</span>
+      <span class="rot-dur">campanha de reconhecimento · para awareness</span>
+    </div>
+    <div class="rot-t">
+      <strong>Série de cortes rápidos:</strong> 8 mulheres diferentes, 8 contextos diferentes (café, academia, rua, escritório casual, parque) — todas usando a mesma peça Bhumi de formas distintas. Sem filtro uniforme. Sem música de yoga. Som ambiente real de cada situação.<br><br>
+      <strong>Texto aparece lentamente ao final:</strong> <em>"não é a mesma peça. é a mesma escolha."</em><br>
+      <strong>bhumi.</strong>
+    </div>
+    <div class="rot-cta">
+      <div class="rot-cta-lbl">Por que funciona</div>
+      <div class="rot-cta-txt">Mostra diversidade sem anunciar diversidade. A unidade não está no corpo — está no comportamento. Isso comunica o T01 inteiro em 30 segundos.</div>
+    </div>
+  </div>
+
+  <!-- ANÚNCIOS PRONTOS -->
+  <div class="eh" style="margin-top:28px">
+    <div class="eh-n tc" style="font-size:32px">1.4</div>
+    <div class="eh-info">
+      <div class="eh-label">Headlines prontas para uso imediato</div>
+      <div class="eh-titulo" style="font-size:22px">30 headlines no estilo Bhumi</div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="c bg"><span class="c-lbl gz">Produto</span><div class="c-q">"A peça que você continua escolhendo depois que o entusiasmo passou."</div></div>
+    <div class="c"><span class="c-lbl gz">Comportamento</span><div class="c-q">"Tem uma gaveta na sua casa com a roupa que você sempre pega primeiro."</div></div>
+    <div class="c bg"><span class="c-lbl gz">Reconhecimento</span><div class="c-q">"Não é sobre a peça ser perfeita. É sobre ela já saber como você se move."</div></div>
+
+    <div class="c dk"><span class="c-lbl lt">Filosofia</span><div class="c-q">"A roupa que acompanha não precisa chamar atenção."</div></div>
+    <div class="c dk"><span class="c-lbl lt">Silêncio</span><div class="c-q">"Você vestiu. Não pensou mais. Isso é suficiente."</div></div>
+    <div class="c dk"><span class="c-lbl lt">Corpo</span><div class="c-q">"O corpo não é um projeto. É o lugar onde tudo acontece."</div></div>
+
+    <div class="c"><span class="c-lbl gz">Uso</span><div class="c-q">"Segunda vez. Décima. Centésima. Ainda a certa."</div></div>
+    <div class="c bg"><span class="c-lbl gz">Tempo</span><div class="c-q">"Comprada há dois anos. Não se tornou básica. Só ficou certa."</div></div>
+    <div class="c"><span class="c-lbl gz">Mercado</span><div class="c-q">"O problema não é não ter o que vestir. É não saber o que fica."</div></div>
+
+    <div class="c bg gf"><span class="c-lbl gz">Campanha — frase longa</span><div class="c-q" style="font-size:20px">"bhumi não tenta te convencer de nada. Ela só existe — e espera você reconhecer."</div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 02 — MOTOR DE CRESCIMENTO              -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec bege">
+  <div class="eh">
+    <div class="eh-n tc">02</div>
+    <div class="eh-info">
+      <div class="eh-label">Entrega 02</div>
+      <div class="eh-titulo">Motor de Crescimento</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro">Loops de recompra, recorrência emocional e micro-lançamentos. Tudo aplicável, de baixo custo e escalável.</div>
+  </div>
+
+  <!-- LOOP DE RECOMPRA -->
+  <div class="eh">
+    <div class="eh-n tc" style="font-size:32px">2.1</div>
+    <div class="eh-info">
+      <div class="eh-label">Loop de Recompra</div>
+      <div class="eh-titulo" style="font-size:22px">A Jornada que se Fecha e Reabre</div>
+    </div>
+  </div>
+
+  <div class="loop">
+    <div class="loop-step">
+      <div class="ls-num"><div class="ls-n">1</div></div>
+      <div class="ls-body">
+        <div class="ls-h">Primeira compra — a descoberta</div>
+        <div class="ls-t">A cliente chega por anúncio ou indicação. Compra uma peça básica — legging ou top. A experiência de entrega e a frase da etiqueta criam o primeiro momento de percepção. <strong>Ela nota que a experiência foi diferente — mas não consegue explicar por quê.</strong></div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="ls-num"><div class="ls-n">2</div></div>
+      <div class="ls-body">
+        <div class="ls-h">7 a 14 dias — o gatilho de retorno</div>
+        <div class="ls-t">E-mail / WhatsApp enviado após 10 dias do recebimento. <strong>Não é e-mail de avaliação.</strong> É uma mensagem curta: <em>"Você já usou pela terceira vez?"</em> — com link para a peça complementar à que ela comprou, nomeada no sistema de nomenclatura Bhumi. Sem desconto. Só relevância.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="ls-num"><div class="ls-n">3</div></div>
+      <div class="ls-body">
+        <div class="ls-h">Segunda compra — o reconhecimento</div>
+        <div class="ls-t">A segunda peça chega com <strong>frase de etiqueta diferente da primeira</strong> — e com um cartão pequeno: <em>"Duas. Já é uma escolha."</em> Nenhuma instrução. Só a observação. Isso cria o senso de que a relação com a marca está se aprofundando — porque está.</div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="ls-num"><div class="ls-n">4</div></div>
+      <div class="ls-body">
+        <div class="ls-h">60 a 90 dias — micro-drop exclusivo</div>
+        <div class="ls-t">Clientes que já compraram recebem acesso antecipado a um micro-drop: 2 a 3 novas peças ou novas cores de peças existentes. <strong>Sem comunicado público.</strong> Só para quem já comprou. Isso cria o sentimento de pertencimento mais genuíno possível: <em>não foi convidada para um clube — simplesmente recebeu algo que o público geral ainda não viu.</em></div>
+      </div>
+    </div>
+    <div class="loop-step">
+      <div class="ls-num"><div class="ls-n">5</div></div>
+      <div class="ls-body">
+        <div class="ls-h">6 meses — o marco silencioso</div>
+        <div class="ls-t">Sem pedir nada: a marca envia uma mensagem de seis meses — não parabenizando pelo aniversário de compra como e-commerce genérico, mas observando: <em>"Seis meses. A peça já sabe onde você guarda ela."</em> Isso reativa a memória emocional da compra e <strong>redireciona atenção para a marca sem CTA explícito.</strong> A recompra, se ocorrer, é consequência.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MICRO-DROPS -->
+  <div class="eh">
+    <div class="eh-n tc" style="font-size:32px">2.2</div>
+    <div class="eh-info">
+      <div class="eh-label">Micro-lançamentos / Drops</div>
+      <div class="eh-titulo" style="font-size:22px">Coleções Pequenas, Intencionais e Recorrentes</div>
+    </div>
+  </div>
+
+  <div class="alerta neutra" style="margin-bottom:24px">
+    <div class="alerta-lbl">Por que drops em vez de coleções sazonais</div>
+    <div class="alerta-t">Coleções sazonais criam pressão de volume, datas rígidas e desconto ao final de temporada — que vai contra tudo que a Bhumi representa. <strong>Drops pequenos e frequentes (4 a 6 peças, 4 a 6 vezes por ano) criam urgência sem liquidação, narrativa sem volume e novidade sem ruído.</strong></div>
+  </div>
+
+  <div class="drop-grid">
+    <div class="drop-card">
+      <div class="drop-n">Drop Tipo 01</div>
+      <div class="drop-h">Nova cor de peça existente</div>
+      <div class="drop-t">A mesma legging Terra Firme em uma nova cor da paleta. Apenas isso. Custo de produção mínimo (só tingimento). Comunicado com uma frase nova. <strong>Sem explicar a cor.</strong> Só o nome experiencial e a foto.</div>
+      <span class="drop-tag freq">A cada 6 semanas</span>
+      <span class="drop-tag custo">Custo mínimo</span>
+    </div>
+    <div class="drop-card dk">
+      <div class="drop-n">Drop Tipo 02</div>
+      <div class="drop-h">Peça nova em edição limitada</div>
+      <div class="drop-t">Uma peça nova que não entra no catálogo permanente. Produção limitada de propósito — não como estratégia de escassez artificial, mas porque <strong>fazer pouco e bem é parte do conceito.</strong> Quando acaba, acabou.</div>
+      <span class="drop-tag freq">A cada 10-12 semanas</span>
+      <span class="drop-tag custo">Investimento médio</span>
+    </div>
+    <div class="drop-card">
+      <div class="drop-n">Drop Tipo 03</div>
+      <div class="drop-h">Frase nova — mesmo produto</div>
+      <div class="drop-t">O produto é idêntico ao anterior. A frase da etiqueta mudou. Comunicado apenas para quem já comprou aquela peça: <em>"A mesma peça. Uma frase diferente."</em> Cria recompra por <strong>razão emocional</strong>, não funcional.</div>
+      <span class="drop-tag freq">2x por ano</span>
+      <span class="drop-tag custo">Custo zero de produto</span>
+    </div>
+  </div>
+
+  <!-- GATILHOS DE RETORNO -->
+  <div class="eh">
+    <div class="eh-n tc" style="font-size:32px">2.3</div>
+    <div class="eh-info">
+      <div class="eh-label">Gatilhos de Retorno</div>
+      <div class="eh-titulo" style="font-size:22px">Recorrência Emocional Sem Pressão</div>
+    </div>
+  </div>
+
+  <div class="stk">
+    <div class="stk-row">
+      <div class="stk-l"><span class="stk-lbl">Gatilho 01</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>E-mail de "observe":</strong> mensagem enviada sem CTA de compra — só uma observação do tipo <em>"a lavagem frequente torna o linho Bhumi mais macio, não menos"</em> ou <em>"sua peça de argila já tem seis meses. O tecido mudou?"</em>. Reativa relação sem vender diretamente.</div></div>
+    </div>
+    <div class="stk-row">
+      <div class="stk-l" style="background:var(--bg-d)"><span class="stk-lbl">Gatilho 02</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Conteúdo que devolve a peça para o cotidiano:</strong> post mostrando como usar a mesma peça de modos diferentes — não como "3 looks com 1 peça" de blog fashion, mas como <em>registros de uso real</em>. Reativa peças que já foram compradas e lembra a cliente que a peça já está com ela.</div></div>
+    </div>
+    <div class="stk-row">
+      <div class="stk-l"><span class="stk-lbl">Gatilho 03</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Frase do mês:</strong> toda newsletter / broadcast do mês começa com uma frase única — não motivacional, não sobre produto. Só uma observação sobre o corpo, o cotidiano ou o ato de vestir. <strong>Quem lê e reconhece, fica. Quem não reconhece, cancela.</strong> O cancelamento é bem-vindo — só a audiência certa.</div></div>
+    </div>
+    <div class="stk-row">
+      <div class="stk-l" style="background:var(--bg-d)"><span class="stk-lbl">Gatilho 04</span></div>
+      <div class="stk-r"><div class="stk-t"><strong>Acesso antecipado como reconhecimento, não como programa de fidelidade:</strong> não existe pontos, tier, ou cartão VIP. Existe simplesmente: quem já comprou sabe antes. Sem sistema. Sem badge. Só comportamento. <strong>Isso é mais desejável do que qualquer programa de loyalty</strong> — porque não parece um programa.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 03 — EXPERIÊNCIA DE ENTREGA            -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec creme">
+  <div class="eh">
+    <div class="eh-n tc">03</div>
+    <div class="eh-info">
+      <div class="eh-label">Entrega 03</div>
+      <div class="eh-titulo">Experiência de Entrega — Jornada Completa</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro">Sequência exata do unboxing. Cada momento de percepção mapeado. Custo adicional: mínimo.</div>
+  </div>
+
+  <div class="alerta neutra" style="margin-bottom:32px">
+    <div class="alerta-lbl">Princípio desta jornada</div>
+    <div class="alerta-t"><strong>A experiência começa antes da caixa ser aberta e termina depois que a peça é guardada.</strong> Cada etapa tem uma única função: criar um momento de percepção — não de encantamento performático. A meta não é "uau". É "ah."</div>
+  </div>
+
+  <div class="unb">
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 1 — Chegada</div>
+        <div class="unb-h">A embalagem que não pede nada</div>
+        <div class="unb-t">Caixa ou envelope kraft natural — <strong>sem logo externo visível</strong>. O nome "bhumi" aparece apenas no canto inferior esquerdo, em tipo pequeno, sem ornamento. Não há foto de produto. Não há copy motivacional.
+        <br>Por fora: só o essencial. <strong>A discrição é o primeiro sinal.</strong></div>
+        <div class="unb-insight">Percepção: "Isso parece diferente do que eu abro normalmente."</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 2 — Abertura</div>
+        <div class="unb-h">O papel que tem cor</div>
+        <div class="unb-t">Ao abrir, o primeiro contato é com <strong>papel de seda na cor musgo ou terracota desbotado</strong> — nunca branco. A cor já comunica sem esforço: não é uma caixa genérica. O papel não está dobrado de qualquer jeito — cobre a peça de forma que o primeiro toque é no papel, não no produto.
+        <br>Não há confete. Não há adesivo de "obrigada".</div>
+        <div class="unb-insight">Percepção: "Alguém colocou cor aqui de propósito."</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 3 — Primeiro contato</div>
+        <div class="unb-h">A frase antes da peça</div>
+        <div class="unb-t">A peça está dobrada de forma que, ao abrir o papel, a <strong>etiqueta interna fica visível primeiro</strong>. A dobra é treinada — não é acidente. A cliente lê a frase antes de ver completamente a peça.
+        <br><strong>Sequência exata:</strong> abre o papel → vê a etiqueta → lê a frase → desdobra a peça.
+        <br>Isso inverte o script de unboxing comum (produto → embalagem → acessórios). Aqui: significado → produto.</div>
+        <div class="unb-insight">Percepção: "Ela sabia que eu ia ler isso."</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 4 — O cartão</div>
+        <div class="unb-h">Um cartão que não vende</div>
+        <div class="unb-t">Dentro da caixa, abaixo da peça: um cartão 10×6cm em papel off-white com gramatura alta.
+        <br><strong>Frente:</strong> o nome da peça no sistema de nomenclatura Bhumi. Só isso.
+        <br><strong>Verso:</strong> uma linha em tipo mínimo — a origem do nome bhumi (do sânscrito: solo, terra, fundação) + data do lote. Sem QR code. Sem pedido de avaliação. Sem desconto para próxima compra.
+        <br>O cartão convida a guardar — não a agir.</div>
+        <div class="unb-insight">Percepção: "Não tem nenhum 'me siga no Instagram' aqui."</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 5 — Vestir pela primeira vez</div>
+        <div class="unb-h">O momento que a marca não controla — e não tenta controlar</div>
+        <div class="unb-t">A Bhumi não envia instrução de como vestir. Não há "ritual sugerido". Não há "before you wear". A peça simplesmente está lá para ser vestida.
+        <br><strong>O que já foi criado (etiqueta, dobra, cartão) fez o trabalho.</strong> O ato de vestir é dela — não da marca. Isso é respeito ao que foi prometido: o ritual é nomeado, não prescrito.</div>
+        <div class="unb-insight">Percepção: acontece enquanto veste. Pode ser silêncio. Pode ser reconhecimento. Não importa — foi real.</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot ms"></div>
+        <div class="unb-line"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 6 — Pós-entrega (10 dias)</div>
+        <div class="unb-h">O e-mail que observa, não cobra</div>
+        <div class="unb-t">Uma mensagem única — sem imagem de produto, sem botão de "compre agora":
+        <br><em>"Dez dias. Você já vestiu mais de uma vez?"</em><br>
+        <strong>Sem link de compra no corpo do e-mail</strong>. No final, discretamente: o nome de uma peça complementar, como sugestão textual — não como botão.</div>
+        <div class="unb-insight">Percepção: "Ela não está tentando me vender. Está me perguntando alguma coisa."</div>
+      </div>
+    </div>
+
+    <div class="unb-step">
+      <div class="unb-left">
+        <div class="unb-dot ms"></div>
+      </div>
+      <div class="unb-right">
+        <div class="unb-momento">Momento 7 — A peça no guarda-roupa</div>
+        <div class="unb-h">Onde a marca realmente vive</div>
+        <div class="unb-t">Quando a peça é dobrada e guardada pela primeira vez — ou pendurada — a <strong>costura interna em linha terracota</strong> aparece. Não é um logo. É uma marcação. Só quem olha com atenção vê.
+        <br>Esse é o momento mais privado de toda a jornada — e o mais importante. <strong>A marca está no guarda-roupa dela. Não na vitrine.</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 04 — SISTEMA DE LINGUAGEM              -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec dark">
+  <div class="eh dk">
+    <div class="eh-n lt">04</div>
+    <div class="eh-info">
+      <div class="eh-label lt">Entrega 04</div>
+      <div class="eh-titulo lt">Sistema de Linguagem da Marca</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro lt">Tom de voz, regras de escrita, o que a marca nunca diz. 20 frases prontas para etiqueta, site e campanhas.</div>
+  </div>
+
+  <!-- TOM DE VOZ -->
+  <div class="eh dk" style="margin-top:8px">
+    <div class="eh-n lt" style="font-size:32px">4.1</div>
+    <div class="eh-info">
+      <div class="eh-label lt">Tom de Voz</div>
+      <div class="eh-titulo lt" style="font-size:22px">O que a Bhumi soa como</div>
+    </div>
+  </div>
+
+  <div class="tom" style="margin-bottom:28px">
+    <div class="tom-item dk"><div class="tom-palavra" style="color:var(--bg)">Direta</div><div class="tom-opp" style="color:rgba(242,237,228,.3)">não <span class="tom-seta">—</span> explicativa</div></div>
+    <div class="tom-item dk"><div class="tom-palavra" style="color:var(--bg)">Quieta</div><div class="tom-opp" style="color:rgba(242,237,228,.3)">não <span class="tom-seta">—</span> sussurrada</div></div>
+    <div class="tom-item dk"><div class="tom-palavra" style="color:var(--bg)">Observacional</div><div class="tom-opp" style="color:rgba(242,237,228,.3)">não <span class="tom-seta">—</span> prescritiva</div></div>
+    <div class="tom-item dk"><div class="tom-palavra" style="color:var(--bg)">Firme</div><div class="tom-opp" style="color:rgba(242,237,228,.3)">não <span class="tom-seta">—</span> agressiva</div></div>
+  </div>
+
+  <!-- REGRAS -->
+  <div class="eh dk" style="margin-top:8px">
+    <div class="eh-n lt" style="font-size:32px">4.2</div>
+    <div class="eh-info">
+      <div class="eh-label lt">Regras de Escrita</div>
+      <div class="eh-titulo lt" style="font-size:22px">O que a marca escreve — e o que nunca escreve</div>
+    </div>
+  </div>
+
+  <div class="regra-grid">
+    <div class="rg-sim">
+      <div class="rg-lbl">A Bhumi escreve assim</div>
+      <ul class="rg-list">
+        <li>Frases curtas. Uma ideia por frase.</li>
+        <li>Afirmativas — não imperativas</li>
+        <li>Presente simples — não futuro promissor</li>
+        <li>Observação do cotidiano, não do ideal</li>
+        <li>Substantivos e verbos — poucos adjetivos</li>
+        <li>Ponto final. Sem exclamação. Nunca.</li>
+        <li>Espaço em branco como parte da mensagem</li>
+        <li>Nome da marca em caixa baixa: <em>bhumi.</em></li>
+        <li>O ponto final junto ao nome é permanente</li>
+        <li>Segunda pessoa sem intimidade forçada</li>
+      </ul>
+    </div>
+    <div class="rg-nao">
+      <div class="rg-lbl">A Bhumi nunca escreve</div>
+      <ul class="rg-list">
+        <li>"Você merece" — em qualquer contexto</li>
+        <li>"Empoderamento", "transformação", "jornada"</li>
+        <li>"Nossa comunidade" ou "faça parte"</li>
+        <li>Emojis — em qualquer canal</li>
+        <li>Hashtags motivacionais (#mindset, #evolução)</li>
+        <li>"Últimas unidades" como gatilho de urgência artificial</li>
+        <li>"Cuide-se", "se ame", "se respeite"</li>
+        <li>Adjetivos de intensidade: "incrível", "poderoso", "único"</li>
+        <li>Frases com mais de três linhas em post</li>
+        <li>Caixa alta para enfatizar — nunca</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 20 FRASES PRONTAS -->
+  <div class="eh dk" style="margin-top:8px">
+    <div class="eh-n lt" style="font-size:32px">4.3</div>
+    <div class="eh-info">
+      <div class="eh-label lt">20 Frases no Estilo Bhumi</div>
+      <div class="eh-titulo lt" style="font-size:22px">Etiqueta · Site · Campanhas</div>
+    </div>
+  </div>
+
+  <!-- Frases de etiqueta -->
+  <div style="margin-bottom:8px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.3)">Para etiqueta interna</div>
+  <div class="frases" style="margin-bottom:20px">
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 01</div><div class="fr-txt">"Antes de sair: um segundo. Só isso."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 02</div><div class="fr-txt">"Essa peça já sabe como você se move."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 03</div><div class="fr-txt">"Tem coisas que a gente para de procurar quando encontra."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 04</div><div class="fr-txt">"Segunda vez. Décima. Centésima. Ainda a certa."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 05</div><div class="fr-txt">"bhumi — do sânscrito: solo, terra, fundação."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Etiqueta 06</div><div class="fr-txt">"Você não precisa pensar nisso agora."</div></div>
+  </div>
+
+  <!-- Frases de site -->
+  <div style="margin-bottom:8px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.3)">Para site / página de produto</div>
+  <div class="frases" style="margin-bottom:20px">
+    <div class="fr-item"><div class="fr-tipo">Site 01 — hero</div><div class="fr-txt">"Roupa que acompanha. Não corrige."</div></div>
+    <div class="fr-item bg"><div class="fr-tipo">Site 02 — sobre a marca</div><div class="fr-txt">"bhumi não tenta te convencer de nada. Ela só existe."</div></div>
+    <div class="fr-item bg"><div class="fr-tipo">Site 03 — produto</div><div class="fr-txt">"Tecido que acompanha o corpo. Não o aperta para lembrar que está lá."</div></div>
+    <div class="fr-item"><div class="fr-tipo">Site 04 — sobre o produto</div><div class="fr-txt">"Não é a peça mais bonita que você vai ter. É a que você vai continuar escolhendo."</div></div>
+    <div class="fr-item"><div class="fr-tipo">Site 05 — manifesto</div><div class="fr-txt">"O corpo não é um projeto. É o lugar onde tudo acontece."</div></div>
+    <div class="fr-item bg"><div class="fr-tipo">Site 06 — footer</div><div class="fr-txt">"bhumi. — feito para ficar."</div></div>
+  </div>
+
+  <!-- Frases de campanha -->
+  <div style="margin-bottom:8px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.3)">Para campanhas / conteúdo</div>
+  <div class="frases">
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 01</div><div class="fr-txt">"A roupa que você não pensa quando veste é a que fica."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 02</div><div class="fr-txt">"Não é sobre parecer. É sobre estar."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 03</div><div class="fr-txt">"Parou de procurar? Isso é bom sinal."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 04</div><div class="fr-tipo" style="margin-top:4px;font-style:italic;color:rgba(242,237,228,.55);font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:0;text-transform:none">"não é a mesma peça. é a mesma escolha."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 05</div><div class="fr-txt">"Tem peças que ficam. Você sabe quais são as suas."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 06</div><div class="fr-txt">"Solo não precisa de aprovação para sustentar."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 07</div><div class="fr-txt">"Comprou. Não postou. Usa toda semana. Isso é suficiente."</div></div>
+    <div class="fr-item dk"><div class="fr-tipo">Campanha 08</div><div class="fr-txt">"O guarda-roupa ideal não tem mais roupas. Tem as certas."</div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 05 — NAMING                            -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec bege">
+  <div class="eh">
+    <div class="eh-n tc">05</div>
+    <div class="eh-info">
+      <div class="eh-label">Entrega 05</div>
+      <div class="eh-titulo">Naming de Produtos e Coleções</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro">Três abordagens equilibradas entre conceito, sofisticação e vendabilidade. O naming deve funcionar sem explicação — e ficar mais rico com ela.</div>
+  </div>
+
+  <div class="alerta neutra" style="margin-bottom:28px">
+    <div class="alerta-lbl">Critério de aprovação de nome</div>
+    <div class="alerta-t">Um nome Bhumi passa no critério se: <strong>(1)</strong> pode ser pronunciado naturalmente em português; <strong>(2)</strong> funciona sem conhecer a origem; <strong>(3)</strong> fica mais rico quando a origem é conhecida; <strong>(4)</strong> não exige explicação no ponto de venda.</div>
+  </div>
+
+  <!-- ABORDAGEM 1 -->
+  <div class="naming-bloco">
+    <div class="nb-header">
+      <div class="ls-n" style="font-size:40px;color:var(--tc)">A</div>
+      <div class="nb-info">
+        <div class="nb-abord">Abordagem 01</div>
+        <div class="nb-nome">Estados de Solo — Português Direto</div>
+      </div>
+    </div>
+    <div class="nb-body">
+      <div class="nb-col">
+        <div class="nb-col-lbl">Lógica de nomenclatura</div>
+        <div style="font-size:13px;color:var(--tx-s);font-weight:300;line-height:1.8;margin-bottom:14px">
+          Nomes que descrevem o estado do solo — ou de uma textura, estrutura ou fenômeno da terra — em português direto. Reconhecíveis imediatamente. Não precisam de contexto cultural.
+        </div>
+        <ul class="nb-lista">
+          <li><strong>Argila</strong> — <em>top ou legging maleável, uso leve</em></li>
+          <li><strong>Terra Firme</strong> — <em>legging de suporte médio, uso diário</em></li>
+          <li><strong>Sedimento</strong> — <em>peça de camada, sobreposição</em></li>
+          <li><strong>Raiz</strong> — <em>shorts ou base de treino</em></li>
+          <li><strong>Casca</strong> — <em>jaqueta leve, cobertura externa</em></li>
+          <li><strong>Camada</strong> — <em>top de compressão leve, "por baixo"</em></li>
+        </ul>
+      </div>
+      <div class="nb-col bg">
+        <div class="nb-col-lbl">Coleções por esta abordagem</div>
+        <ul class="nb-lista">
+          <li><strong>Primeiro Solo</strong> — <em>coleção de entrada, peças essenciais</em></li>
+          <li><strong>Camadas</strong> — <em>coleção de outono / sobreposição</em></li>
+          <li><strong>Origem</strong> — <em>coleção de aniversário ou edição clássica</em></li>
+        </ul>
+        <div style="margin-top:16px;padding:14px 16px;background:var(--bg-d);border-left:2px solid var(--tc);font-size:12px;color:var(--tx-s);font-style:italic;font-weight:300">
+          "Você veste Terra Firme todo dia. Não precisa saber que é nome de tipo de solo para se identificar com o nome."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABORDAGEM 2 -->
+  <div class="naming-bloco">
+    <div class="nb-header">
+      <div class="ls-n" style="font-size:40px;color:var(--ms)">B</div>
+      <div class="nb-info">
+        <div class="nb-abord">Abordagem 02</div>
+        <div class="nb-nome">Sânscrito Acessível — Profundidade Discreta</div>
+      </div>
+    </div>
+    <div class="nb-body">
+      <div class="nb-col">
+        <div class="nb-col-lbl">Lógica de nomenclatura</div>
+        <div style="font-size:13px;color:var(--tx-s);font-weight:300;line-height:1.8;margin-bottom:14px">
+          Palavras do sânscrito selecionadas por três critérios: <strong>pronúncia intuitiva em português</strong>, semântica alinhada ao conceito da marca e sonoridade suave (não exótica). Nomes que soam bonitos sem soarem "yoga" ou esotéricos.
+        </div>
+        <ul class="nb-lista">
+          <li><strong>Sthira</strong> — <em>estável, firme</em> · legging de suporte alto</li>
+          <li><strong>Sukha</strong> — <em>espaço fácil, conforto</em> · calça de relaxamento</li>
+          <li><strong>Dharā</strong> — <em>aquilo que sustenta</em> · top estruturado</li>
+          <li><strong>Sama</strong> — <em>equilíbrio, igual</em> · body de treino neutro</li>
+          <li><strong>Spanda</strong> — <em>pulso, vibração sutil</em> · top de treino ativo</li>
+        </ul>
+      </div>
+      <div class="nb-col bg">
+        <div class="nb-col-lbl">Como aplicar sem virar "yoga brand"</div>
+        <div style="font-size:13px;color:var(--tx-s);font-weight:300;line-height:1.8;margin-bottom:14px">
+          A regra é simples: <strong>o nome nunca é explicado no ponto de venda.</strong> Não há "que significa..." na página do produto. A tradução aparece apenas na etiqueta interna — uma linha, sem destaque. Quem quer entender, entende. Quem não quer, só usa.
+        </div>
+        <ul class="nb-lista">
+          <li><strong>Bhumi Sthira</strong> — <em>coleção de treino intenso</em></li>
+          <li><strong>Bhumi Sama</strong> — <em>coleção de uso diário / lifestyle</em></li>
+          <li><strong>Bhumi Sukha</strong> — <em>coleção de descanso ativo</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABORDAGEM 3 -->
+  <div class="naming-bloco">
+    <div class="nb-header">
+      <div class="ls-n" style="font-size:40px;color:var(--oc)">C</div>
+      <div class="nb-info">
+        <div class="nb-abord">Abordagem 03</div>
+        <div class="nb-nome">Híbrido Comportamental — Tempo e Uso</div>
+      </div>
+    </div>
+    <div class="nb-body">
+      <div class="nb-col">
+        <div class="nb-col-lbl">Lógica de nomenclatura</div>
+        <div style="font-size:13px;color:var(--tx-s);font-weight:300;line-height:1.8;margin-bottom:14px">
+          Nomes que descrevem o comportamento de uso — não a função da peça. Criados especificamente para o T01 ("O que fica"). Remetem a tempo, repetição e presença. <strong>Funcionam melhor para linha de bestsellers e peças permanentes.</strong>
+        </div>
+        <ul class="nb-lista">
+          <li><strong>Dia Um</strong> — <em>peça de primeiro uso, conforto imediato</em></li>
+          <li><strong>Sempre</strong> — <em>bestseller permanente, peça que não sai</em></li>
+          <li><strong>Ainda</strong> — <em>peça que você não consegue largar</em></li>
+          <li><strong>Antes</strong> — <em>peça para o momento pré-atividade</em></li>
+          <li><strong>Depois</strong> — <em>peça de recuperação / pós-treino</em></li>
+          <li><strong>Enquanto</strong> — <em>peça para o meio — a mais usada</em></li>
+        </ul>
+      </div>
+      <div class="nb-col bg">
+        <div class="nb-col-lbl">Coleções por esta abordagem</div>
+        <ul class="nb-lista">
+          <li><strong>Permanentes</strong> — <em>catálogo fixo, reestocado sempre</em></li>
+          <li><strong>O que ficou</strong> — <em>coleção de edição especial com peças reativadas de lotes antigos</em></li>
+          <li><strong>Segunda vez</strong> — <em>coleção de recompra — peça que já foi lançada, relançada com nova frase de etiqueta</em></li>
+        </ul>
+        <div style="margin-top:16px;padding:14px 16px;background:var(--bg-d);border-left:2px solid var(--oc);font-size:12px;color:var(--tx-s);font-style:italic;font-weight:300">
+          "A coleção 'Segunda vez' é uma tese de marca inteira: o mesmo produto, relançado, com uma frase nova — porque a relação com a peça mudou."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMENDAÇÃO DE USO -->
+  <div class="g3" style="margin-top:8px">
+    <div class="c" style="border-top:2px solid var(--tc)">
+      <span class="c-lbl">Abordagem A — Uso ideal</span>
+      <div class="c-h">Entrada e catálogo principal</div>
+      <div class="c-t">Para quem chega pela primeira vez. Nomes imediatos, intuitivos e prontos para uso em ads, landing pages e boca a boca. <strong>Início de jornada.</strong></div>
+    </div>
+    <div class="c bg" style="border-top:2px solid var(--ms)">
+      <span class="c-lbl ms">Abordagem B — Uso ideal</span>
+      <div class="c-h">Linha premium e coleções</div>
+      <div class="c-t">Para quem já conhece a marca e quer profundidade. O sânscrito recompensa quem investiu na relação. <strong>Profundidade de linha.</strong></div>
+    </div>
+    <div class="c" style="border-top:2px solid var(--oc)">
+      <span class="c-lbl oc">Abordagem C — Uso ideal</span>
+      <div class="c-h">Bestsellers e fidelização</div>
+      <div class="c-t">Para comunicar permanência e reconhecimento. Funciona melhor no contexto de recompra e drops de coleções reativadas. <strong>Fidelidade de marca.</strong></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  ENTREGA 06 — AJUSTES CRÍTICOS                  -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec creme">
+  <div class="eh">
+    <div class="eh-n tc">06</div>
+    <div class="eh-info">
+      <div class="eh-label">Entrega 06</div>
+      <div class="eh-titulo">Ajustes Críticos na Estratégia</div>
+    </div>
+  </div>
+  <div class="sh">
+    <div class="sh-intro">Onde a marca pode falhar. Onde está conceitual demais. Onde falta desejo imediato. Com correções práticas que não quebram o conceito.</div>
+  </div>
+
+  <!-- FALHAS POTENCIAIS -->
+  <div class="eh">
+    <div class="eh-n tc" style="font-size:32px">6.1</div>
+    <div class="eh-info">
+      <div class="eh-label">Risco Crítico</div>
+      <div class="eh-titulo" style="font-size:22px">Onde a marca pode falhar comercialmente</div>
+    </div>
+  </div>
+
+  <div class="alerta falha">
+    <div class="alerta-lbl">Risco 01 — A sutileza que não aparece no scroll</div>
+    <div class="alerta-t"><strong>O problema:</strong> uma marca construída em percepção e experiência de uso tem uma janela de 1,5 segundo para parar o scroll. Se a imagem do feed não parar, a profundidade nunca é encontrada.
+    <br><strong>Correção:</strong> investir em direção de fotografia específica — não mostrando o produto em uso, mas mostrando o <em>resultado emocional</em> do uso. A diferença está na expressão da modelo: não é pose de moda, não é pose de performance — é presença real. Isso para mais do que produto bonito.</div>
+  </div>
+
+  <div class="alerta falha">
+    <div class="alerta-lbl">Risco 02 — A frase da etiqueta sem sistema de gestão</div>
+    <div class="alerta-t"><strong>O problema:</strong> frases de etiqueta que se repetem entre clientes diferentes destroem o efeito de "só eu li isso". Se uma cliente compra, posta a etiqueta, e outra cliente reconhece a mesma frase em seu produto — o encantamento vai embora.
+    <br><strong>Correção:</strong> criar um <strong>banco de frases com controle de lote</strong>. Cada lote (mínimo 30 a 50 unidades) tem uma frase única, aposentada após o lote. Nunca repetir a mesma frase em lotes simultâneos. Gerenciar isso como um ativo estratégico, não como detalhe operacional.</div>
+  </div>
+
+  <div class="alerta falha">
+    <div class="alerta-lbl">Risco 03 — Preço sem ancoragem de desejo</div>
+    <div class="alerta-t"><strong>O problema:</strong> uma marca "quieta" sem símbolo visível e sem logo chamativo tem dificuldade de justificar preço premium para quem ainda não conhece a marca. O desejo precisa ser criado antes da conversão.
+    <br><strong>Correção:</strong> criar <strong>um produto de entrada de baixo custo e alto impacto</strong> — não necessariamente a legging mais cara. Um item de R$80 a R$120 (cinto, meia, necessaire, brinde com compra) que entrega a experiência completa (frase, nomenclatura, papel de seda) sem pedir compromisso de preço alto. A cliente que experimenta a experiência está pronta para a peça.</div>
+  </div>
+
+  <div class="alerta falha">
+    <div class="alerta-lbl">Risco 04 — Crescimento por descoberta orgânica não é estratégia, é esperança</div>
+    <div class="alerta-t"><strong>O problema:</strong> o modelo atual depende de que a cliente certa encontre a marca. Sem mecanismo de distribuição intencional, isso é aleatório — independente de quanto o conceito seja bom.
+    <br><strong>Correção:</strong> <strong>curadoria ativa de amplificadoras</strong>. Não influencers de fitness. Mulheres com audiência pequena (5k–20k) que já vivem o que a Bhumi nomeia — terapeutas, instrutoras de práticas somáticas, escritoras, designers. Enviar produto <em>sem instrução de postagem</em>. O que postarem — se postarem — será genuíno.</div>
+  </div>
+
+  <!-- CONCEITUAL DEMAIS -->
+  <div class="eh" style="margin-top:8px">
+    <div class="eh-n tc" style="font-size:32px">6.2</div>
+    <div class="eh-info">
+      <div class="eh-label">Ponto de Atenção</div>
+      <div class="eh-titulo" style="font-size:22px">Onde está conceitual demais</div>
+    </div>
+  </div>
+
+  <div class="alerta aviso">
+    <div class="alerta-lbl">Atenção 01 — A coordenada geográfica no avesso (documento anterior)</div>
+    <div class="alerta-t">A ideia é boa do ponto de vista conceitual — mas cria expectativa que o produto não pode sempre entregar com consistência. Se uma cliente descobre a coordenada, vai até o local e encontra um ambiente degradado ou inacessível, a experiência destrói o conceito. <strong>Manter como ideia futura opcional, não como sistema central.</strong></div>
+  </div>
+
+  <div class="alerta aviso">
+    <div class="alerta-lbl">Atenção 02 — A tinta invisível (UV) no avesso</div>
+    <div class="alerta-t">Tecnicamente viável, mas cria duas camadas de problema: <strong>(1)</strong> quem não encontra perde uma parte do significado que a marca prometeu (mesmo que sem anunciar); <strong>(2)</strong> quem encontra e entra num grupo que "não existe" pode interpretar como manipulação, não como profundidade. <strong>Substituir por: diferenciação de etiqueta por lote, que é mais simples, controlável e igualmente profunda.</strong></div>
+  </div>
+
+  <div class="alerta aviso">
+    <div class="alerta-lbl">Atenção 03 — Nomenclatura de cores experiencial no ponto de venda</div>
+    <div class="alerta-t">"Depois do silêncio" como nome de cor é poético e alinhado com a marca. Mas no e-commerce, a cliente ainda precisa saber se é cinza ou bege. <strong>Solução híbrida:</strong> nome experiencial como nome principal + nome funcional entre parênteses apenas no site. Exemplo: <em>Depois do silêncio (cinza-quartzito)</em>. Remove barreira de compra sem perder a camada simbólica.</div>
+  </div>
+
+  <!-- FALTA DESEJO -->
+  <div class="eh" style="margin-top:8px">
+    <div class="eh-n tc" style="font-size:32px">6.3</div>
+    <div class="eh-info">
+      <div class="eh-label">Gap de Conversão</div>
+      <div class="eh-titulo" style="font-size:22px">Onde falta desejo imediato</div>
+    </div>
+  </div>
+
+  <div class="alerta ok">
+    <div class="alerta-lbl">Correção 01 — Criar desejo visual antes de criar desejo conceitual</div>
+    <div class="alerta-t">O conceito cria lealdade. Mas desejo imediato vem da imagem. A fotografia da Bhumi precisa ser <strong>esteticamente desejável antes de ser conceitualmente correta</strong>. Isso não é contradição — é sequência. A mulher para o scroll pela beleza da imagem. Ela compra pelo que sente quando lê a frase da etiqueta. São dois momentos distintos que precisam de estratégias distintas.</div>
+  </div>
+
+  <div class="alerta ok">
+    <div class="alerta-lbl">Correção 02 — O produto precisa de um momento de "quero isso agora"</div>
+    <div class="alerta-t">Toda marca de profundidade precisa de pelo menos um produto com desejo imediato — que gera a primeira compra antes do conceito ser completamente entendido. Para a Bhumi, esse produto é a legging Terra Firme (ou equivalente Abordagem A): <strong>nome direto, cor boa, tecido que vende no toque</strong>. O conceito entra depois — pela etiqueta, pela experiência de entrega, pela frase. Mas o desejo começa no produto.</div>
+  </div>
+
+  <div class="alerta ok">
+    <div class="alerta-lbl">Correção 03 — O site precisa de uma página que vende, não só que inspira</div>
+    <div class="alerta-t">O site Bhumi tende, pela natureza do conceito, a ser elegante e espaçoso — mas às vezes tão minimalista que dificulta a compra. <strong>Regra prática:</strong> cada produto precisa de três fotos obrigatórias — <em>(1)</em> produto estático com boa luz; <em>(2)</em> produto em movimento real (não pose); <em>(3)</em> detalhe de textura/costura. O nome, o preço e o botão de compra precisam estar visíveis sem scroll. O conceito pode estar abaixo — mas a conversão não pode depender da cliente chegar lá.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  SÍNTESE FINAL                                  -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="sec dark">
+  <div class="eh dk">
+    <div class="eh-n lt" style="font-family:'Cormorant Garamond',serif;font-size:44px;opacity:.15">∑</div>
+    <div class="eh-info">
+      <div class="eh-label lt">Síntese</div>
+      <div class="eh-titulo lt">O que este plano resolve — e o que não resolve</div>
+    </div>
+  </div>
+
+  <div class="sf-grid" style="margin-bottom:28px">
+    <div class="sf-card">
+      <div class="sf-num">01</div>
+      <div class="sf-h">Cresce com intenção</div>
+      <div class="sf-t">O motor de crescimento cria loops que não dependem de sorte. Drops, gatilhos de retorno e curadoria de amplificadoras constroem distribuição intencional sem marketing agressivo.</div>
+    </div>
+    <div class="sf-card" style="background:var(--bg)">
+      <div class="sf-num">02</div>
+      <div class="sf-h">Vende com profundidade</div>
+      <div class="sf-t">O sistema de linguagem, o naming e a experiência de entrega criam desejo real — não manipulação. A cliente compra porque quer, não porque foi convencida. Isso cria recompra.</div>
+    </div>
+    <div class="sf-card">
+      <div class="sf-num">03</div>
+      <div class="sf-h">Mantém o conceito intacto</div>
+      <div class="sf-t">Nenhuma das entregas pede que a Bhumi vire genérica. Pelo contrário: cada mecanismo de crescimento é uma extensão do conceito — não uma concessão a ele.</div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-bottom:0">
+    <div class="c dk" style="border:1px solid rgba(255,255,255,.06)">
+      <span class="c-lbl lt">O que este plano não resolve</span>
+      <div class="c-t">Produto ruim. Se o tecido aperta, desbota ou desconforta, nenhum conceito sustenta. A estratégia amplifica o produto — não o cria. A premissa deste plano é que o produto já entrega o que promete.</div>
+    </div>
+    <div class="c dk" style="border:1px solid rgba(255,255,255,.06)">
+      <span class="c-lbl lt">A única regra que não pode mudar</span>
+      <div class="c-q">"A Bhumi não precisa parecer diferente. Ela precisa fazer a pessoa sentir algo diferente usando algo comum."</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft-brand">bhumi.</div>
+  <div class="ft-meta">
+    Evolução Estratégica · Marketing, Crescimento, Linguagem, Naming · Versão 3.0<br>
+    Arthur Amorim · VOKA · Nucleos Brand Intelligence · Abril 2026<br>
+    Confidencial — uso interno da equipe de marca
+  </div>
+</div>
+
+</body>
+</html>
